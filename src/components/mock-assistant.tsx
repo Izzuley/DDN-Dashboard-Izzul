@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { filterQuery, parseFilters } from '@/lib/domain/filters';
+import { pillarIds, pillars } from '@/lib/domain/pillars';
 
 type Message = { role: 'assistant' | 'user'; text: string; link?: { label: string; href: string } };
 const greeting: Message = {
@@ -14,6 +15,7 @@ const greeting: Message = {
   text: 'Saya AIDA, pembantu digital Dasar Dadah Negara. Apa yang anda mahu terokai hari ini?',
 };
 const initialChoices = ['Mulakan lawatan', 'Terangkan peta', 'Sumber data'];
+const pillarTitles = pillarIds.map((id) => pillars[id].title).join(', ');
 
 export function MockAssistant() {
   const params = useSearchParams();
@@ -92,7 +94,7 @@ export function MockAssistant() {
     } else if (/teras/.test(topic)) {
       reply = {
         role: 'assistant',
-        text: 'Empat Teras DDN 2.0 ialah Pencegahan Pintar & Generasi Celik; Pemulihan Tingkah Laku & Kesihatan Awam; Penguatkuasaan Proaktif dan Ramalan Risiko; Kerjasama Antarabangsa & Tadbir Urus Inklusif. Rawatan dan pengurangan kemudaratan kekal sebagai dua domain dalam Teras 2. Setiap halaman memaparkan bukti yang tersedia dan batasan senario. Mulakan dengan Teras yang sepadan dengan persoalan anda.',
+        text: `Empat Teras DDN 2.0 ialah ${pillarTitles}. Rawatan dan pengurangan kemudaratan kekal sebagai dua domain dalam Teras 2. Setiap halaman memaparkan bukti yang tersedia dan batasan senario. Mulakan dengan Teras yang sepadan dengan persoalan anda.`,
         link: { label: 'Teroka empat teras', href: `${scenario}#overview-teras-heading` },
       };
       nextChoices = ['Sumber data', 'Cipta tindakan'];

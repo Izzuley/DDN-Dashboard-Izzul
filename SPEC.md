@@ -80,7 +80,7 @@ The implementation MUST provide or deliberately phase these routes:
 |---|---|
 | `/` | Scenario Semasa: combined executive overview, strategic Malaysia map and comparison workspace. |
 | `/ddn-2/teras/1` | Pencegahan Pintar & Generasi Celik. |
-| `/ddn-2/teras/2` | Pemulihan Tingkah Laku & Kesihatan Awam; separately scoped treatment and harm subviews. |
+| `/ddn-2/teras/2` | Rawatan Pemulihan dan Kesihatan, with separately scoped treatment and harm subviews. |
 | `/ddn-2/teras/3` | Penguatkuasaan Proaktif dan Ramalan Risiko. |
 | `/ddn-2/teras/4` | Kerjasama Antarabangsa & Tadbir Urus Inklusif. |
 | `/teras/1..5` | Legacy domain redirects; original harm domain 4 maps to current pillar 2 and international domain 5 to current pillar 4. |
@@ -431,6 +431,8 @@ V1 is complete only when:
 Codex must record these as blockers or demo assumptions in `PLANS.md`; it must not manufacture answers.
 
 ## Approved DDN 2.0 restructuring — 26 October 2026
+
+This table records the October approval. The client-approved Teras 2 dashboard title was revised on 11 December 2026 as recorded in §5 and `PLANS.md` (FR-001 and ACC-020).
 
 The client reference images and explicit human approval replace the current navigation with four Teras. This is a presentation-policy mapping, not a retroactive change to DDN 2017 or stored resource permissions.
 

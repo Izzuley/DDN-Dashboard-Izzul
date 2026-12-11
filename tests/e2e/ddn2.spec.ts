@@ -53,11 +53,17 @@ test('state-scoped domain grants keep geography controls available on a national
 test('four current pillars preserve both merged domains and legacy bookmark meaning', async ({
   page,
 }) => {
+  const title = 'Rawatan Pemulihan dan Kesihatan';
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await expect(page.locator('.sidebar nav a[href^="/ddn-2/teras/2?"]')).toContainText(title);
   await page.goto('/ddn-2/teras/2');
-  await expect(page.locator('h1')).toHaveText('Pemulihan Tingkah Laku & Kesihatan Awam');
+  await expect(page.locator('h1')).toHaveText(title);
+  await expect(page).toHaveTitle(`${title} · DDN Malaysia`);
   await expect(page.getByRole('navigation', { name: 'Domain Teras 2' })).toBeVisible();
   await page.getByRole('link', { name: 'Pengurangan kemudaratan', exact: true }).click();
   await expect(page).toHaveURL(/domain=harm/);
+  await expect(page.locator('h1')).toHaveText(title);
   await page.getByRole('link', { name: 'Proses', exact: true }).click();
   await expect(page).toHaveURL(/domain=harm/);
   await expect(page.locator('main')).toContainText('Saringan');

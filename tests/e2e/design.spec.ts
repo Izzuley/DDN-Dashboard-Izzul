@@ -54,6 +54,8 @@ test('mock AIDA supports local conversation, safe navigation, reset and keyboard
     'href',
     /period=2025/,
   );
+  await dialog.getByRole('button', { name: 'Empat teras', exact: true }).click();
+  await expect(dialog.getByRole('log')).toContainText('Rawatan Pemulihan dan Kesihatan');
   await dialog.getByRole('button', { name: 'Mulakan perbualan semula' }).click();
   await expect(dialog.locator('.assistant-message')).toHaveCount(1);
   const outgoing: string[] = [];

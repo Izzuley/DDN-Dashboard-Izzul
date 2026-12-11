@@ -6,7 +6,7 @@ export type LegacyDomainId = 1 | 2 | 3 | 4 | 5;
 export const POLICY_MAPPING_VERSION = 'ddn2-client-2026-10-26' as const;
 export const pillars = {
   1: { title: 'Pencegahan Pintar & Generasi Celik', domains: [1], accent: 'teal' },
-  2: { title: 'Pemulihan Tingkah Laku & Kesihatan Awam', domains: [2, 4], accent: 'blue' },
+  2: { title: 'Rawatan Pemulihan dan Kesihatan', domains: [2, 4], accent: 'blue' },
   3: { title: 'Penguatkuasaan Proaktif dan Ramalan Risiko', domains: [3], accent: 'amber' },
   4: { title: 'Kerjasama Antarabangsa & Tadbir Urus Inklusif', domains: [5], accent: 'violet' },
 } as const;
